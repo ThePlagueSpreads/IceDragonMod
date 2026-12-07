@@ -3,6 +3,7 @@ using System.Collections;
 using System.IO;
 using IceDragon.Registration.Prefabs;
 using IceDragon.StructureLoading;
+using Nautilus.Assets;
 using Nautilus.Handlers;
 using UnityEngine;
 
@@ -30,7 +31,14 @@ public static class ModRegistration
 
         Assets = assetBundleTask.assetBundle;
         
-        new IceDragonPrefab().Register();
+        new IceDragonPrefab(PrefabInfo.WithTechType("IceDragon"), false).Register();
+        var iceDragonBaby = new IceDragonPrefab(
+            PrefabInfo.WithTechType("IceDragonBaby")
+                .WithSizeInInventory(new Vector2int(5, 4))
+                .WithIcon(Assets.LoadAsset<Sprite>("IceDragonBabyIcon")),
+            true);
+        iceDragonBaby.Register();
+        IceDragonEgg.Register(iceDragonBaby.TechType);
         IceFruit.Register();
         IceFruitTree.Register();
         IcebergBiome.Register();

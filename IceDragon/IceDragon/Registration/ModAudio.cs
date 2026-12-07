@@ -12,6 +12,7 @@ namespace IceDragon.Registration;
 public static class ModAudio
 {
     public static FMODAsset Roar { get; } = AudioUtils.GetFmodAsset("IceDragonRoar");
+    public static FMODAsset BabyRoar { get; } = AudioUtils.GetFmodAsset("IceDragonBabyRoar");
     public static FMODAsset Snarl { get; } = AudioUtils.GetFmodAsset("IceDragonSnarl");
     public static FMODAsset Bite { get; } = AudioUtils.GetFmodAsset("IceDragonBite");
     public static FMODAsset ShootIce { get; } = AudioUtils.GetFmodAsset("IceDragonShootIce");
@@ -32,6 +33,14 @@ public static class ModAudio
             "icedragon_new_roar_5"
         ]);
         
+        RegisterDragonSound(BabyRoar, 10, 80, [
+            "icedragon_new_roar_1",
+            "icedragon_new_roar_2",
+            "icedragon_new_roar_3",
+            "icedragon_new_roar_4",
+            "icedragon_new_roar_5"
+        ]);
+
         RegisterDragonSound(Snarl, 10, 120f, [
             "icedragon_snarl1",
             "icedragon_snarl2",

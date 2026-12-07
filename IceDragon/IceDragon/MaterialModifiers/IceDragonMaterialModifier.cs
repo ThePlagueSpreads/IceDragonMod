@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace IceDragon.MaterialModifiers;
 
-public class IceDragonMaterialModifier : MaterialModifier
+public class IceDragonMaterialModifier(bool baby) : MaterialModifier
 {
     public override void EditMaterial(Material material, Renderer renderer, int materialIndex, MaterialUtils.MaterialType materialType)
     {
@@ -14,9 +14,12 @@ public class IceDragonMaterialModifier : MaterialModifier
             return;   
         }
         
-        if (materialType == MaterialUtils.MaterialType.Transparent)
+        if (materialType == MaterialUtils.MaterialType.Transparent) // Lens
         {
-            material.color = new Color(1, 1, 1);
+            if (baby)
+                material.color = new Color(0.3f, 0.3f, 0.3f, 0.17f);
+            else
+                material.color = Color.white;
             material.SetColor("_SpecColor", new Color(1, 1, 0.85f));
             material.SetFloat("_Shininess", 7.5f);
             material.SetFloat("_SpecInt", 20);

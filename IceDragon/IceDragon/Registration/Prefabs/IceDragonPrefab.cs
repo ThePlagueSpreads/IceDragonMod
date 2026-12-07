@@ -14,11 +14,11 @@ using UnityEngine;
 
 namespace IceDragon.Registration.Prefabs;
 
-public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDragon"))
+public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
 {
-    private const float SwimVelocity = 16f;
-    private const float ChaseVelocity = 22f;
-    private const float MaxVelocity = 18f;
+    private float SwimVelocity => baby ? 4f : 16f;
+    private float ChaseVelocity => baby ? 6f : 22f;
+    private float MaxVelocity => baby ? 1.4f : 18f;
     
     private const float SwimPriority = 0.3f;
     private const float AvoidTerrainPriority = 0.7f;
@@ -31,20 +31,22 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
 
     protected override CreatureTemplate CreateTemplate()
     {
-        var template = new CreatureTemplate(() => ModRegistration.Assets.LoadAsset<GameObject>("IceDragonPrefab"),
+        var template = new CreatureTemplate(() =>
+                ModRegistration.Assets.LoadAsset<GameObject>(baby ? "IceDragonBaby" : "IceDragonPrefab"),
             BehaviourType.Leviathan, EcoTargetType.Leviathan, 8_000)
         {
             SwimRandomData = new SwimRandomData(SwimPriority, SwimVelocity, new Vector3(33, 2, 33), 3.5f, 1f, true),
             SwimBehaviourData = new SwimBehaviourData(0.3f),
             LocomotionData = new LocomotionData(12, 0.15f, 1, 0f, true),
-            Mass = 3500,
-            AvoidTerrainData = new AvoidTerrainData(AvoidTerrainPriority, SwimVelocity, 30, 30),
-            AvoidObstaclesData = new AvoidObstaclesData(AvoidObstaclesPriority, SwimVelocity, true, 10, 10),
+            Mass = 1500,
+            AvoidTerrainData = baby ? null : new AvoidTerrainData(AvoidTerrainPriority, SwimVelocity, 30, 30),
+            AvoidObstaclesData = new AvoidObstaclesData(AvoidObstaclesPriority, SwimVelocity,
+                avoidTerrainOnly: !baby, baby ? 3 : 10, baby ? 3 : 10),
             AnimateByVelocityData = new AnimateByVelocityData(MaxVelocity, 30, 3, false, 3),
-            StayAtLeashData = new StayAtLeashData(StayAtLeashPriority, SwimVelocity, 90),
+            StayAtLeashData = new StayAtLeashData(StayAtLeashPriority, SwimVelocity, baby ? 25 : 90),
             FleeOnDamageData = new FleeOnDamageData(FleePriority, SwimVelocity, 400f),
             EyeFOV = -0.9f,
-            BioReactorCharge = 10000,
+            BioReactorCharge = 1000,
             CellLevel = LargeWorldEntity.CellLevel.Far,
             RespawnData = new RespawnData(false),
             CanBeInfected = false,
@@ -56,15 +58,25 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
                 new(EcoTargetType.Leviathan, 0.5f, 100, 2)
             }
         };
+
+        if (baby)
+        {
+            template.SetWaterParkCreatureData(
+                new WaterParkCreatureDataStruct(0.1f, 0.3f, 0.8f, 4,
+                    false, true, new CustomGameObjectReference(IceDragonEgg.ClassId)));
+        }
+        
         return template;
     }
 
     protected override IEnumerator ModifyPrefab(GameObject prefab, CreatureComponents components)
     {
+        // Trail manager
         var tailRoot = prefab.transform.SearchChild("Tail");
-        var tailTrailManager = new TrailManagerBuilder(components, tailRoot, 6f);
-        tailTrailManager.SetTrailArrayToChildrenWithCondition(t => t.name.ToLower().StartsWith("tail"));
-        tailTrailManager.Apply();
+        var tailTrailManager = new TrailManagerBuilder(components, tailRoot, baby ? 10 : 6);
+        tailTrailManager.SetTrailArrayToChildrenWithCondition(t => t.name.ToLowerInvariant().StartsWith("tail"));
+        var trailManager = tailTrailManager.Apply();
+        if (baby) prefab.AddComponent<BabyIceDragonTailUpdater>().manager = trailManager;
         
         // Modify physics
         components.Rigidbody.angularDrag = 0.1f;
@@ -86,22 +98,40 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
         // SOUNDS
         var emitter = head.AddComponent<FMOD_CustomEmitter>();
         emitter.followParent = true;
-        emitter.SetAsset(ModAudio.Roar);
+        emitter.SetAsset(baby ? ModAudio.BabyRoar : ModAudio.Roar);
         
         var voice = prefab.AddComponent<CreatureVoice>();
         voice.emitter = emitter;
         voice.closeIdleSound = ModAudio.Roar;
         voice.animator = components.Animator;
         voice.animatorTriggerParam = "roar";
-        voice.minInterval = 20;
-        voice.maxInterval = 30;
+        if (baby)
+        {
+            voice.minInterval = 45;
+            voice.maxInterval = 65;
+        }
+        else
+        {
+            voice.minInterval = 20;
+            voice.maxInterval = 30;
+        }
         voice.playSoundOnStart = true;
         voice.farThreshold = 50f;
+
+        // Fix baby being loud AF in the ACU / water park
+        if (baby && prefab.TryGetComponent<WaterParkCreature>(out var wpc))
+        {
+            var dontRoarInAcu = prefab.AddComponent<BabyIceDragonDontRoarInAcu>();
+            dontRoarInAcu.creature = wpc;
+            dontRoarInAcu.voice = voice;
+            voice.playSoundOnStart = false;
+        }
         
         // AGGRESSION
-        var aggression = prefab.AddComponent<AggressiveWhenSeePlayer>();
+        AggressiveWhenSeeTarget aggression = baby
+            ? prefab.AddComponent<AggressiveWhenSeeTarget>()
+            : prefab.AddComponent<AggressiveWhenSeePlayer>();
         aggression.targetType = EcoTargetType.Shark;
-        aggression.playerAttackInterval = 10f;
         aggression.maxRangeMultiplier = MaxRangeMultiplierCurve;
         aggression.distanceAggressionMultiplier = DistanceAggressionMultiplierCurve;
         aggression.lastTarget = components.LastTarget;
@@ -114,6 +144,10 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
         aggression.minimumVelocity = 0;
         aggression.hungerThreshold = 0;
         
+        if (aggression is AggressiveWhenSeePlayer aggressionToPlayer)
+            aggressionToPlayer.playerAttackInterval = 10f;
+        
+        // ATTACKING BEHAVIOR
         var attackLastTarget = prefab.AddComponent<IceDragonAttack>();
         attackLastTarget.evaluatePriority = AttackLastTargetPriority;
         attackLastTarget.swimVelocity = ChaseVelocity;
@@ -128,69 +162,100 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
         attackLastTarget.minActionCheckInterval = 2;
 
         // GRAB ATTACK
-        var grab = prefab.AddComponent<IceDragonGrab>();
-        grab.creature = components.Creature;
-        var vehicleAttachPoint = prefab.transform.SearchChild("VehicleAttachPoint");
-        grab.seamothAttachPoint = vehicleAttachPoint;
-        var grabSound = vehicleAttachPoint.gameObject.AddComponent<FMOD_CustomEmitter>();
-        grabSound.followParent = true;
-        grabSound.playOnAwake = false;
-        grabSound.SetAsset(ModAudio.VehicleAttack);
-        grab.grabSound = grabSound;
+        IceDragonGrab grab = null;
+        if (!baby) // only the adult can grab vehicles
+        {
+            grab = prefab.AddComponent<IceDragonGrab>();
+            grab.creature = components.Creature;
+            var vehicleAttachPoint = prefab.transform.SearchChild("VehicleAttachPoint");
+            grab.seamothAttachPoint = vehicleAttachPoint;
+            var grabSound = vehicleAttachPoint.gameObject.AddComponent<FMOD_CustomEmitter>();
+            grabSound.followParent = true;
+            grabSound.playOnAwake = false;
+            grabSound.SetAsset(ModAudio.VehicleAttack);
+            grab.grabSound = grabSound;
 
-        var seaglideTask = CraftData.GetPrefabForTechTypeAsync(TechType.Seaglide);
-        yield return seaglideTask;
-        var seaglide = seaglideTask.GetResult();
-        var particlePrefab = seaglide.transform.Find("xSeaGlideTrail/WaterTrail_smk").gameObject;
-        var particleObj = Object.Instantiate(particlePrefab, prefab.transform.SearchChild("ColdParticleSource"));
-        particleObj.transform.localPosition = Vector3.zero;
-        particleObj.transform.localScale = Vector3.one * 0.8f;
-        var coldParticles = particleObj.GetComponent<ParticleSystem>();
-        var coldParticlesMain = coldParticles.main;
-        coldParticlesMain.playOnAwake = false;
-        coldParticlesMain.scalingMode = ParticleSystemScalingMode.Local;
-        coldParticlesMain.simulationSpace = ParticleSystemSimulationSpace.Local;
-        coldParticlesMain.maxParticles = 60;
-        grab.coldEffect = coldParticles;
-        
+            var seaglideTask = CraftData.GetPrefabForTechTypeAsync(TechType.Seaglide);
+            yield return seaglideTask;
+            var seaglide = seaglideTask.GetResult();
+            var particlePrefab = seaglide.transform.Find("xSeaGlideTrail/WaterTrail_smk").gameObject;
+            var particleObj = Object.Instantiate(particlePrefab, prefab.transform.SearchChild("ColdParticleSource"));
+            particleObj.transform.localPosition = Vector3.zero;
+            particleObj.transform.localScale = Vector3.one * 0.8f;
+            var coldParticles = particleObj.GetComponent<ParticleSystem>();
+            var coldParticlesMain = coldParticles.main;
+            coldParticlesMain.playOnAwake = false;
+            coldParticlesMain.scalingMode = ParticleSystemScalingMode.Local;
+            coldParticlesMain.simulationSpace = ParticleSystemSimulationSpace.Local;
+            coldParticlesMain.maxParticles = 60;
+            grab.coldEffect = coldParticles;
+        }
+
         // MELEE ATTACK
         var meleeTrigger = prefab.transform.SearchChild("AttackTrigger");
         var lowerMeleeTrigger = prefab.transform.SearchChild("LowerAttackTrigger");
+
+        if (baby) // BABY MELEE ATTACK
+        {
+            var meleeAttack = prefab.AddComponent<MeleeAttack>();
+            meleeAttack.creature = components.Creature;
+            meleeAttack.animator = components.Animator;
+            meleeAttack.lastTarget = components.LastTarget;
+            meleeAttack.liveMixin = components.LiveMixin;
+            meleeAttack.mouth = meleeAttack.gameObject;
+            meleeAttack.canBiteVehicle = false;
+            meleeAttack.canBitePlayer = false;
+            meleeAttack.canBiteCyclops = false;
+            meleeAttack.biteInterval = 2;
+            meleeAttack.biteDamage = 100;
+            
+            // set up bite trigger
+            CreaturePrefabUtils.AddOnTouchTrigger(meleeTrigger.gameObject, prefab,
+                nameof(MeleeAttack), "OnTouch");
+            
+            var biteSound = head.AddComponent<FMOD_StudioEventEmitter>();
+            biteSound.minInterval = 1.2f;
+            biteSound.asset = ModAudio.Bite;
+            biteSound.path = ModAudio.Bite.path;
+            meleeAttack.attackSound = biteSound;
+        }
+        else // ADULT MELEE ATTACK
+        {
+            var meleeAttack = prefab.AddComponent<IceDragonMeleeAttack>();
+            meleeAttack.grab = grab;
+            meleeAttack.creature = components.Creature;
+            meleeAttack.animator = components.Animator;
+            meleeAttack.lastTarget = components.LastTarget;
+            meleeAttack.liveMixin = components.LiveMixin;
+            meleeAttack.mouth = meleeAttack.gameObject;
+            meleeAttack.lowerTrigger = lowerMeleeTrigger.gameObject;
         
-        var meleeAttack = prefab.AddComponent<IceDragonMeleeAttack>();
-        meleeAttack.grab = grab;
-        meleeAttack.creature = components.Creature;
-        meleeAttack.animator = components.Animator;
-        meleeAttack.lastTarget = components.LastTarget;
-        meleeAttack.liveMixin = components.LiveMixin;
-        meleeAttack.mouth = meleeAttack.gameObject;
-        meleeAttack.lowerTrigger = lowerMeleeTrigger.gameObject;
-        
-        var biteSound = head.AddComponent<FMOD_CustomEmitter>();
-        biteSound.followParent = true;
-        biteSound.playOnAwake = false;
-        biteSound.SetAsset(ModAudio.Bite);
-        meleeAttack.biteSoundEmitter = biteSound;
-        
-        // Kill cinematic
-        var killCinematic = prefab.AddComponent<PlayerCinematicController>();
-        killCinematic.animatedTransform = prefab.transform.SearchChild("PlayerAttachTransform");
-        killCinematic.animator = components.Animator;
-        killCinematic.animParam = string.Empty;
-        killCinematic.playerViewAnimationName = "reaper_attack";
-        killCinematic.interpolationTime = 0.25f;
-        killCinematic.interpolationTimeOut = 0.25f;
-        killCinematic.animParamReceivers = [];
-        killCinematic.interpolateAnimParam = string.Empty;
-        meleeAttack.cinematicController = killCinematic;
-        
-        // upper trigger
-        meleeTrigger.gameObject.AddComponent<IceDragonMeleeTrigger>().melee = meleeAttack;
-        
-        // lower trigger
-        var lower = lowerMeleeTrigger.gameObject.AddComponent<IceDragonMeleeTrigger>();
-        lower.melee = meleeAttack;
-        lower.lower = true;
+            var biteSound = head.AddComponent<FMOD_CustomEmitter>();
+            biteSound.followParent = true;
+            biteSound.playOnAwake = false;
+            biteSound.SetAsset(ModAudio.Bite);
+            meleeAttack.biteSoundEmitter = biteSound;
+            
+            // Kill cinematic
+            var killCinematic = prefab.AddComponent<PlayerCinematicController>();
+            killCinematic.animatedTransform = prefab.transform.SearchChild("PlayerAttachTransform");
+            killCinematic.animator = components.Animator;
+            killCinematic.animParam = string.Empty;
+            killCinematic.playerViewAnimationName = "reaper_attack";
+            killCinematic.interpolationTime = 0.25f;
+            killCinematic.interpolationTimeOut = 0.25f;
+            killCinematic.animParamReceivers = [];
+            killCinematic.interpolateAnimParam = string.Empty;
+            meleeAttack.cinematicController = killCinematic;
+            
+            // upper trigger
+            meleeTrigger.gameObject.AddComponent<IceDragonMeleeTrigger>().melee = meleeAttack;
+            
+            // lower trigger
+            var lower = lowerMeleeTrigger.gameObject.AddComponent<IceDragonMeleeTrigger>();
+            lower.melee = meleeAttack;
+            lower.lower = true;
+        }
 
         prefab.AddComponent<VFXSchoolFishRepulsor>();
         components.SkyApplier.dynamic = true;
@@ -240,6 +305,11 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
     
     protected override void PostRegister()
     {
+        if (baby)
+        {
+            return;
+        }
+        
         PDAScanner.EntryData entryData = new PDAScanner.EntryData
         {
             key = TechType,
@@ -262,8 +332,8 @@ public class IceDragonPrefab() : CreatureAsset(PrefabInfo.WithTechType("IceDrago
 
     protected override void ApplyMaterials(GameObject prefab)
     {
-        MaterialUtils.ApplySNShaders(prefab, 5.2f, 5, 1f,
-            new IceDragonMaterialModifier(),
+        MaterialUtils.ApplySNShaders(prefab, 5.2f, baby ? 2 : 5, 1f,
+            new IceDragonMaterialModifier(baby),
             new IgnoreParticleSystemsModifier());
     }
     
