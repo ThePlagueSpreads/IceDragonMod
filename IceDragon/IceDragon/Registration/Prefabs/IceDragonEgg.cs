@@ -46,5 +46,6 @@ public static class IceDragonEgg
         material.SetFloat("_EmissionLMNight", 0.01f);
         material.SetFloat("_GlowStrength", 3f);
         material.SetFloat("_GlowStrengthNight", 2f);
+        material.SetFloat("_IBLreductionAtNight", 0.9f);
     }
 }
