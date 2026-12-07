@@ -5787,28 +5787,6 @@
       "priority": 0
     },
     {
-      "classId": "KalliesReef_BlueCoralBush_Group1",
-      "id": "afb07538-a544-4f7c-a89f-28f99ca0b392",
-      "position": {
-        "x": -350.298065,
-        "y": -61.3432159,
-        "z": 1006.20276
-      },
-      "rotation": {
-        "x": 0.0511302128,
-        "y": 0.0,
-        "z": 0.217468068,
-        "w": 0.974727333
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 0.99999994,
-        "z": 0.99999994
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
       "classId": "KalliesReef_BlueCoralBush_Group2",
       "id": "10ca150c-4eec-42d9-97c7-dfd84cd74490",
       "position": {
@@ -5865,50 +5843,6 @@
         "y": 0.6450626,
         "z": 0.08206811,
         "w": 0.7536351
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 0.99999994,
-        "z": 0.99999994
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_Glowthorn_1",
-      "id": "6046d121-766b-45e4-8069-75d0d6e8ca1f",
-      "position": {
-        "x": -351.866272,
-        "y": -60.8234558,
-        "z": 1004.23633
-      },
-      "rotation": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 1.0
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 0.99999994,
-        "z": 0.99999994
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_Glowthorn_Group1",
-      "id": "04c64994-54c1-44a1-8e64-c17bb75b677d",
-      "position": {
-        "x": -346.791138,
-        "y": -60.7885666,
-        "z": 1004.11823
-      },
-      "rotation": {
-        "x": 0.0,
-        "y": 0.0,
-        "z": 0.0,
-        "w": 1.0
       },
       "scale": {
         "x": 1.0,
@@ -6626,9 +6560,9 @@
       "classId": "Arctic_kelp_young_01",
       "id": "1c6fa95f-9405-4855-ba1a-8e5b0e971b92",
       "position": {
-        "x": -352.644379,
-        "y": -73.1137543,
-        "z": 1002.25739
+        "x": -353.3156,
+        "y": -68.4658356,
+        "z": 1003.65942
       },
       "rotation": {
         "x": 0.0,
@@ -6662,28 +6596,6 @@
         "x": 1.0,
         "y": 1.0,
         "z": 1.0
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_BlueCoralBush_Group3",
-      "id": "0693bbdc-c105-48cf-94e8-92a1bee0e708",
-      "position": {
-        "x": -345.3197,
-        "y": -63.140152,
-        "z": 996.1314
-      },
-      "rotation": {
-        "x": -0.0199893862,
-        "y": 0.0,
-        "z": -0.6767659,
-        "w": 0.735926867
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 0.99999994,
-        "z": 0.99999994
       },
       "cellLevel": 1,
       "priority": 0
@@ -6750,50 +6662,6 @@
         "x": 1.0,
         "y": 0.9999999,
         "z": 1.0
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_BlueCoralBush_Group3",
-      "id": "527088ac-c438-4fb1-8fe4-1294390980ac",
-      "position": {
-        "x": -353.0908,
-        "y": -60.641243,
-        "z": 1002.77722
-      },
-      "rotation": {
-        "x": -0.09036605,
-        "y": 0.0,
-        "z": 0.06657395,
-        "w": 0.993681
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 1.0,
-        "z": 1.0
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_BlueCoralBush_Group3",
-      "id": "a989e69b-b21d-4c61-8034-5e08963d9363",
-      "position": {
-        "x": -351.819916,
-        "y": -60.6836853,
-        "z": 1003.17877
-      },
-      "rotation": {
-        "x": 0.0797768757,
-        "y": 0.0,
-        "z": 0.004156483,
-        "w": 0.9968041
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 0.99999994,
-        "z": 0.99999994
       },
       "cellLevel": 1,
       "priority": 0
@@ -6904,28 +6772,6 @@
         "x": 1.0,
         "y": 1.0,
         "z": 0.9999998
-      },
-      "cellLevel": 1,
-      "priority": 0
-    },
-    {
-      "classId": "KalliesReef_Glowthorn_Group2",
-      "id": "f860f176-7530-4883-93be-099cadccd178",
-      "position": {
-        "x": -354.0094,
-        "y": -60.81968,
-        "z": 1002.48541
-      },
-      "rotation": {
-        "x": -0.09036605,
-        "y": 0.0,
-        "z": 0.06657395,
-        "w": 0.993681
-      },
-      "scale": {
-        "x": 1.0,
-        "y": 1.0,
-        "z": 1.0
       },
       "cellLevel": 1,
       "priority": 0
@@ -8469,7 +8315,144 @@
       },
       "cellLevel": 0,
       "priority": 0
+    },
+    {
+      "classId": "Kallies_GlacialSpire_4_Transparent",
+      "id": "bfd4838e-a0fe-4a83-b078-1bffa61882f1",
+      "position": {
+        "x": -349.61792,
+        "y": -63.660984,
+        "z": 1001.12866
+      },
+      "rotation": {
+        "x": 0.7686287,
+        "y": 0.2517403,
+        "z": 0.1715177,
+        "w": 0.562510848
+      },
+      "scale": {
+        "x": 0.399131626,
+        "y": 0.399131626,
+        "z": 0.399131626
+      },
+      "cellLevel": 2,
+      "priority": 0
+    },
+    {
+      "classId": "Kallies_GlacialSpire_2_Transparent",
+      "id": "fa751f1f-1009-42aa-8075-27fcc7da0d52",
+      "position": {
+        "x": -350.825684,
+        "y": -65.69559,
+        "z": 1004.09576
+      },
+      "rotation": {
+        "x": 0.6751382,
+        "y": -0.186022043,
+        "z": -0.0461095236,
+        "w": 0.712361
+      },
+      "scale": {
+        "x": 0.6842154,
+        "y": 0.6842154,
+        "z": 0.6842154
+      },
+      "cellLevel": 2,
+      "priority": 0
+    },
+    {
+      "classId": "IceDragonEgg",
+      "id": "1c170b5c-7957-4c69-b9ce-35f2bd0ae3fc",
+      "position": {
+        "x": -348.9611,
+        "y": -62.742115,
+        "z": 1003.94617
+      },
+      "rotation": {
+        "x": 0.094289,
+        "y": -0.334578723,
+        "z": 0.0256618448,
+        "w": 0.9372876
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "cellLevel": 1,
+      "priority": 0
+    },
+    {
+      "classId": "56625a8d-1538-446f-9124-05b4922fafd4",
+      "id": "29156d8e-7039-449a-8cd6-0a30c7f8d4f2",
+      "position": {
+        "x": -346.8929,
+        "y": -60.58077,
+        "z": 1001.69861
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "cellLevel": 3,
+      "priority": 0
+    },
+    {
+      "classId": "56625a8d-1538-446f-9124-05b4922fafd4",
+      "id": "37f36373-153d-4fed-a9f6-deda55db432f",
+      "position": {
+        "x": -351.9646,
+        "y": -60.58077,
+        "z": 1006.61847
+      },
+      "rotation": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 1.0
+      },
+      "scale": {
+        "x": 1.0,
+        "y": 1.0,
+        "z": 1.0
+      },
+      "cellLevel": 3,
+      "priority": 0
+    },
+    {
+      "classId": "Kallies_GlacialRock_1_Opaque",
+      "id": "57e48e3c-87a2-4286-8bf0-4b83ed999ee0",
+      "position": {
+        "x": -348.9348,
+        "y": -63.9895935,
+        "z": 1003.85779
+      },
+      "rotation": {
+        "x": 0.0334635861,
+        "y": 0.0592891127,
+        "z": -0.6730021,
+        "w": 0.7365007
+      },
+      "scale": {
+        "x": 0.3155826,
+        "y": 0.315582663,
+        "z": 0.315582633
+      },
+      "cellLevel": 2,
+      "priority": 0
     }
   ],
-  "IsSorted": false
+  "Metadata": {
+    "gridSnappingDistance": "1.0",
+    "gridRotationSnapping": "45.0",
+    "gridCenter": "{\"x\":0.0,\"y\":0.0,\"z\":0.0}",
+    "gridRotation": "{\"x\":0.0,\"y\":0.0,\"z\":0.0}"
+  }
 }
