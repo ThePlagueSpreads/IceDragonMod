@@ -15,7 +15,7 @@ public static class ModAudio
     public static FMODAsset BabyRoar { get; } = AudioUtils.GetFmodAsset("IceDragonBabyRoar");
     public static FMODAsset Snarl { get; } = AudioUtils.GetFmodAsset("IceDragonSnarl");
     public static FMODAsset Bite { get; } = AudioUtils.GetFmodAsset("IceDragonBite");
-    public static FMODAsset BabyBite { get; } = AudioUtils.GetFmodAsset("event:/creature/lavalizard/bite"); // TODO: PLACEHOLDER
+    public static FMODAsset BabyBite { get; } = AudioUtils.GetFmodAsset("IceDragonBabyBite");
     public static FMODAsset ShootIce { get; } = AudioUtils.GetFmodAsset("IceDragonShootIce");
     public static FMODAsset IceExplode { get; } = AudioUtils.GetFmodAsset("IceDragonProjectileShoot");
     public static FMODAsset VehicleAttack { get; } = AudioUtils.GetFmodAsset("IceDragonVehicleAttack");
@@ -34,7 +34,7 @@ public static class ModAudio
             "icedragon_new_roar_5"
         ]);
         
-        RegisterDragonSound(BabyRoar, 10, 80, [
+        RegisterDragonSound(BabyRoar, 5, 80, [
             "icedragon_new_roar_1",
             "icedragon_new_roar_2",
             "icedragon_new_roar_3",
@@ -50,6 +50,10 @@ public static class ModAudio
         ]);
         
         RegisterDragonSound(Bite, 10, 40f, [
+            "icedragon_bite"
+        ]);
+        
+        RegisterDragonSound(BabyBite, 4, 20, [
             "icedragon_bite"
         ]);
         

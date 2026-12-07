@@ -98,11 +98,12 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
         // SOUNDS
         var emitter = head.AddComponent<FMOD_CustomEmitter>();
         emitter.followParent = true;
-        emitter.SetAsset(baby ? ModAudio.BabyRoar : ModAudio.Roar);
+        var roarSound = baby ? ModAudio.BabyRoar : ModAudio.Roar;
+        emitter.SetAsset(roarSound);
         
         var voice = prefab.AddComponent<CreatureVoice>();
         voice.emitter = emitter;
-        voice.closeIdleSound = ModAudio.Roar;
+        voice.closeIdleSound = roarSound;
         voice.animator = components.Animator;
         voice.animatorTriggerParam = "roar";
         if (baby)
