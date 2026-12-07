@@ -215,8 +215,8 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
             
             var biteSound = head.AddComponent<FMOD_StudioEventEmitter>();
             biteSound.minInterval = 1.2f;
-            biteSound.asset = ModAudio.Bite;
-            biteSound.path = ModAudio.Bite.path;
+            biteSound.asset = ModAudio.BabyBite;
+            biteSound.path = ModAudio.BabyBite.path;
             meleeAttack.attackSound = biteSound;
         }
         else // ADULT MELEE ATTACK
