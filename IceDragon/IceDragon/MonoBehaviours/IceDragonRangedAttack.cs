@@ -62,7 +62,7 @@ public class IceDragonRangedAttack : RangedAttackLastTarget
 
     public override float Evaluate(Creature creature, float time)
     {
-        if (grab.IsHoldingVehicle())
+        if (grab != null && grab.IsHoldingVehicle())
             return 0;
         
         return base.Evaluate(creature, time);

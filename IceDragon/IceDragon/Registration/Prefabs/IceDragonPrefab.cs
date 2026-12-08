@@ -277,8 +277,8 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
         ranged.pauseInterval = 14;
         ranged.rememberTargetTime = 8;
         ranged.lastTarget = components.LastTarget;
-        ranged.minDistanceToTarget = 12;
-        ranged.maxCastingDistance = 100;
+        ranged.minDistanceToTarget = baby ? 5 : 12;
+        ranged.maxCastingDistance = baby ? 50 : 100;
         ranged.lookDirectionTransform = iceProjectileSource;
         ranged.grab = grab;
         ranged.attackTypes =
