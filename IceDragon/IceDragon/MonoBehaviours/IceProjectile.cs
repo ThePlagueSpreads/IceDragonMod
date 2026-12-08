@@ -1,4 +1,5 @@
-﻿using IceDragon.MonoBehaviours.FreezeEffect;
+﻿using System.Net;
+using IceDragon.MonoBehaviours.FreezeEffect;
 using IceDragon.Registration;
 using IceDragon.Registration.Prefabs;
 
@@ -12,6 +13,7 @@ public class IceProjectile : MonoBehaviour, IManagedUpdateBehaviour
     public float maxLifeTime = 10;
     public float fractureDespawnDelay = 20;
     public float damage = 40;
+    public bool shotByBabyIceDragon;
     
     private bool _fractured;
 
@@ -40,6 +42,11 @@ public class IceProjectile : MonoBehaviour, IManagedUpdateBehaviour
         
         if (lm != null && lm.IsAlive())
         {
+            if (shotByBabyIceDragon && lm.invincibleInCreative)
+            {
+                return;
+            }
+            
             lm.TakeDamage(damage, transform.position, DamageType.Normal, gameObject);
             FrozenBrineItem.AddIceFreeze(collision.collider);
             shatter = true;
@@ -79,7 +86,7 @@ public class IceProjectile : MonoBehaviour, IManagedUpdateBehaviour
         
         Destroy(gameObject);
         
-        int hits = UWE.Utils.OverlapSphereIntoSharedBuffer(transform.position, 7);
+        int hits = UWE.Utils.OverlapSphereIntoSharedBuffer(transform.position, shotByBabyIceDragon ? 1 : 7);
         for (int i = 0; i < hits; i++)
         {
             Collider collider = UWE.Utils.sharedColliderBuffer[i];

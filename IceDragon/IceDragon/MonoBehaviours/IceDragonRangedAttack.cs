@@ -11,6 +11,7 @@ public class IceDragonRangedAttack : RangedAttackLastTarget
     public IceDragonGrab grab;
     public float launchVelocity = 120;
     public float shootDelay = 1.25f;
+    public bool isBaby;
 
     public GameObject projectile;
     public Collider[] bodyColliders;
@@ -39,7 +40,9 @@ public class IceDragonRangedAttack : RangedAttackLastTarget
         IgnoreCollisions(projectile.GetComponent<Collider>());
         instance.SetActive(true);
         rb.AddForce((ammoSpawnPoint.forward + dir * 0.5f).normalized * launchVelocity, ForceMode.VelocityChange);
-        instance.AddComponent<IceProjectile>().fractureVfxChild = instance.transform.Find("Fracture").gameObject;
+        var iceProjectile = instance.AddComponent<IceProjectile>();
+        iceProjectile.fractureVfxChild = instance.transform.Find("Fracture").gameObject;
+        iceProjectile.shotByBabyIceDragon = isBaby;
     }
 
     private static void ApplyMaterialsAndLighting(GameObject obj)

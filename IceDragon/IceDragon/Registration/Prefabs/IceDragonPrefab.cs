@@ -134,7 +134,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
         
         // AGGRESSION
         AggressiveWhenSeeTarget aggression = baby
-            ? prefab.AddComponent<AggressiveWhenSeeTarget>()
+            ? prefab.AddComponent<BabyIceDragonAggression>()
             : prefab.AddComponent<AggressiveWhenSeePlayer>();
         aggression.targetType = EcoTargetType.Shark;
         aggression.maxRangeMultiplier = MaxRangeMultiplierCurve;
@@ -304,6 +304,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
         ranged.ammoSpawnPoint = iceProjectileSource;
         ranged.bodyColliders = prefab.GetComponentsInChildren<Collider>(true);
         ranged.minActionCheckInterval = 3;
+        ranged.isBaby = baby;
         
         yield return null;
     }
@@ -337,7 +338,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
 
     protected override void ApplyMaterials(GameObject prefab)
     {
-        MaterialUtils.ApplySNShaders(prefab, 5.2f, baby ? 2 : 5, 1f,
+        MaterialUtils.ApplySNShaders(prefab, 5.2f, baby ? 1.5f : 5, 1f,
             new IceDragonMaterialModifier(baby),
             new IgnoreParticleSystemsModifier());
     }
