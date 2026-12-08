@@ -9,9 +9,9 @@ namespace IceDragon;
 
 
 [BepInPlugin(PluginInfo.PLUGIN_GUID, PluginInfo.PLUGIN_NAME, PluginInfo.PLUGIN_VERSION)]
-[BepInDependency("com.snmodding.nautilus", "1.0.0.56")]
+[BepInDependency("com.snmodding.nautilus", "1.0.0.57")]
 [BepInDependency("com.lee23.kalliesproppack", "1.3.6")]
-[BepInDependency("com.lee23.ecclibrary", "2.2.3")]
+[BepInDependency("com.lee23.ecclibrary", "2.2.5")]
 public class Plugin : BaseUnityPlugin
 {
     public new static ManualLogSource Logger { get; private set; }
