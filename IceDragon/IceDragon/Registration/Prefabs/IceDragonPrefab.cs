@@ -154,6 +154,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
         
         // ATTACKING BEHAVIOR
         var attackLastTarget = prefab.AddComponent<IceDragonAttack>();
+        attackLastTarget.isBaby = baby;
         attackLastTarget.evaluatePriority = AttackLastTargetPriority;
         attackLastTarget.swimVelocity = ChaseVelocity;
         attackLastTarget.aggressionThreshold = 0.6f;
