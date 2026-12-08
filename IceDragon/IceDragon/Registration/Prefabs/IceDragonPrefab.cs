@@ -51,8 +51,8 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
             RespawnData = new RespawnData(false),
             CanBeInfected = false,
             BehaviourLODData = new BehaviourLODData(1000, 2000, 5000),
-            AggressiveToPilotingVehicleData = new AggressiveToPilotingVehicleData(40, 0.3f),
-            AttackCyclopsData = new AttackCyclopsData(AttackCyclopsPriority, ChaseVelocity, 140, 0.4f, 4, 0.01f, 0.6f),
+            AggressiveToPilotingVehicleData = baby ? null : new AggressiveToPilotingVehicleData(40, 0.3f),
+            AttackCyclopsData = baby ? null : new AttackCyclopsData(AttackCyclopsPriority, ChaseVelocity, 140, 0.4f, 4, 0.01f, 0.6f),
             AggressiveWhenSeeTargetList = new List<AggressiveWhenSeeTargetData>
             {
                 new(EcoTargetType.Leviathan, 0.5f, 100, 2)
