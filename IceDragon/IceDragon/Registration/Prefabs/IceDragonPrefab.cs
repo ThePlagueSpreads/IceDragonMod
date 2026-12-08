@@ -38,7 +38,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
             SwimRandomData = new SwimRandomData(SwimPriority, SwimVelocity, new Vector3(33, 2, 33), 3.5f, 1f, true),
             SwimBehaviourData = new SwimBehaviourData(0.3f),
             LocomotionData = new LocomotionData(12, 0.15f, 1, 0f, true),
-            Mass = 1500,
+            Mass = baby ? 550 : 1500,
             AvoidTerrainData = baby ? null : new AvoidTerrainData(AvoidTerrainPriority, SwimVelocity, 30, 30),
             AvoidObstaclesData = new AvoidObstaclesData(AvoidObstaclesPriority, SwimVelocity,
                 avoidTerrainOnly: !baby, baby ? 3 : 10, baby ? 3 : 10),
