@@ -128,6 +128,9 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
             voice.playSoundOnStart = false;
         }
         
+        // Flinch sound
+        prefab.AddComponent<SoundOnDamage>().sound = ModAudio.Flinch;
+        
         // AGGRESSION
         AggressiveWhenSeeTarget aggression = baby
             ? prefab.AddComponent<AggressiveWhenSeeTarget>()
