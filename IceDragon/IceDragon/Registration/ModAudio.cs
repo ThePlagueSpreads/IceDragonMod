@@ -15,7 +15,7 @@ public static class ModAudio
     public static FMODAsset BabyRoar { get; } = AudioUtils.GetFmodAsset("IceDragonBabyRoar");
     public static FMODAsset Snarl { get; } = AudioUtils.GetFmodAsset("IceDragonSnarl");
     public static FMODAsset Bite { get; } = AudioUtils.GetFmodAsset("IceDragonBite");
-    public static FMODAsset Flinch { get; } = AudioUtils.GetFmodAsset("IceDragonFlinch");
+    public static FMODAsset BabyFlinch { get; } = AudioUtils.GetFmodAsset("IceDragonFlinch");
     public static FMODAsset BabyBite { get; } = AudioUtils.GetFmodAsset("IceDragonBabyBite");
     public static FMODAsset ShootIce { get; } = AudioUtils.GetFmodAsset("IceDragonShootIce");
     public static FMODAsset IceExplode { get; } = AudioUtils.GetFmodAsset("IceDragonProjectileShoot");
@@ -50,7 +50,7 @@ public static class ModAudio
             "icedragon_snarl4"
         ]);
         
-        RegisterDragonSound(Flinch, 3, 20, [
+        RegisterDragonSound(BabyFlinch, 3, 20, [
             "ice_dragon_baby_flinch_01",
             "ice_dragon_baby_flinch_02",
             "ice_dragon_baby_flinch_03",
