@@ -47,7 +47,7 @@ public class IceDragonPrefab(PrefabInfo info, bool baby) : CreatureAsset(info)
             FleeOnDamageData = new FleeOnDamageData(FleePriority, SwimVelocity, 400f),
             EyeFOV = -0.9f,
             BioReactorCharge = 1000,
-            CellLevel = LargeWorldEntity.CellLevel.Far,
+            CellLevel = baby ? LargeWorldEntity.CellLevel.Medium : LargeWorldEntity.CellLevel.Far,
             RespawnData = new RespawnData(false),
             CanBeInfected = false,
             BehaviourLODData = new BehaviourLODData(1000, 2000, 5000),
